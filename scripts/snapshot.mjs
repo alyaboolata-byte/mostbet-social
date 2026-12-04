@@ -6,8 +6,11 @@ const domain=mode==="parimatch"?"parimatch.center":"mostbet.social",base="https:
 async function get(u){const r=await fetch(u,{redirect:"follow",headers:{"user-agent":"ProductionSnapshot/1.0"}});if(!r.ok)throw new Error(r.status+" "+u);return Buffer.from(await r.arrayBuffer())}
 async function write(rel,data){const f=path.join(out,rel.replace(/^\/+/,""));await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,data)}
 async function pool(a,fn,n=24){let i=0;await Promise.all(Array.from({length:Math.min(n,a.length)},async()=>{while(i<a.length)await fn(a[i++])}))}
-const sitemap=(await get(base+"/sitemap.xml")).toString("utf8");await write("sitemap.xml",sitemap);await write("robots.txt",await get(base+"/robots.txt"));
-const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(base+"/"));
+let sitemap=(await get(base+"/sitemap.xml")).toString("utf8");
+const touched=["/ar/login/","/ru/login/","/en/login/","/es/login/"],today=new Date().toISOString().slice(0,10);
+for(const p of touched){const u=base+p;sitemap=sitemap.replace(new RegExp("(<loc>"+u.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&")+"</loc><lastmod>)[^<]+(</lastmod>)"),"$1"+today+"$2")}
+await write("sitemap.xml",sitemap);await write("robots.txt",await get(base+"/robots.txt"));
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(base+"/"));
 const pageRel=u=>{const p=new URL(u).pathname.replace(/^\/+/,"");return(p?p.replace(/\/?$/,"/"):"")+"index.html"};
 await pool(urls,async u=>write(pageRel(u),await get(u)));
 if(mode==="parimatch")await write("index.html",await get(base+"/"));
