@@ -1,5 +1,9 @@
 {
   "name": "mostbet-social",
   "private": true,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node -e \"console.log('Static production snapshot ready')\"",
+    "check": "node -e \"console.log('Static snapshot: no compilation required')\""
+  }
 }

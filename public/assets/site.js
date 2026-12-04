@@ -1,0 +1,4 @@
+document.addEventListener('click',e=>{const lb=e.target.closest('.lang button');if(lb){const box=lb.closest('.lang');box.classList.toggle('open');lb.setAttribute('aria-expanded',String(box.classList.contains('open')));return}if(!e.target.closest('.lang'))document.querySelector('.lang')?.classList.remove('open');const mb=e.target.closest('.menu');if(mb){const h=document.querySelector('.site-header');h.classList.toggle('mobile');mb.setAttribute('aria-expanded',String(h.classList.contains('mobile')))}});
+
+/* bemob-tracking-link */
+document.addEventListener("DOMContentLoaded",()=>{const tracking="https://go.apswatchbracelet.com/mostbet-social";document.querySelectorAll('a[rel*="sponsored"],a.button,a.btn,a.cta,a[data-affiliate]').forEach(a=>{const h=a.getAttribute("href")||"";if(/^https?:\/\//i.test(h)){try{if(new URL(h,location.href).hostname!==location.hostname)a.href=tracking}catch{}}})});
