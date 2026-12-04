@@ -1,0 +1,15 @@
+{
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/assets/social/.*",
+      "dest": "/assets/social/en.jpg"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index?path=$1"
+    }
+  ]
+}

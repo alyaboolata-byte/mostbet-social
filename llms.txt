@@ -1,0 +1,23 @@
+# Mostbet Social
+
+> mostbet.social is a multilingual informational website covering Mostbet account access, registration, casino categories, sports betting, bonuses and mobile applications.
+
+The website publishes explanatory content. Account registration and login buttons link to the operator through an affiliate URL; this site does not host an account login form or process payments. Offer details, availability and payment methods should not be inferred from a language version alone.
+
+## Main pages
+
+- [Русская версия](https://mostbet.social/ru/): Mostbet, вход, казино и ставки.
+- [English version](https://mostbet.social/en/): Main navigation and overview.
+- [Login](https://mostbet.social/en/login/): Account access and password recovery.
+- [Registration](https://mostbet.social/en/registration/): Creating and confirming an account.
+- [Alternative access](https://mostbet.social/en/mirror/): Access routes and existing accounts.
+- [Casino](https://mostbet.social/en/casino/): Game categories and live casino.
+- [Sports](https://mostbet.social/en/sports/): Pre-match, live betting and bet slips.
+- [Bonuses](https://mostbet.social/en/bonus/): Activation and offer terminology.
+- [Mobile app](https://mostbet.social/en/app/): Mobile website and application options.
+- [Android](https://mostbet.social/en/app/android/): APK installation and updates.
+- [Kazakhstan](https://mostbet.social/kk/kazakhstan/): Kazakh-language regional information.
+
+## Languages
+
+- [ru]���q�^
